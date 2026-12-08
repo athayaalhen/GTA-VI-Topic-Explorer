@@ -1,0 +1,8 @@
+# Tema aplikasi GTA VI Topic Explorer (palet sunset-synthwave dari gambar referensi).
+# File ini harus berada di folder .streamlit pada root proyek (sejajar dengan folder app/).
+[theme]
+base = "dark"
+primaryColor = "#E8629C"
+backgroundColor = "#150F2E"
+secondaryBackgroundColor = "#1D1542"
+textColor = "#F6EEFF"

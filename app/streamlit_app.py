@@ -38,6 +38,16 @@ SCENARIO_TITLES = {
     "s4": "Jumlah Cluster",
 }
 
+# Palet warna (diambil dari gambar referensi: langit sunset pink-oranye-ungu + aksen teal).
+GTA_PRIMARY = "#E8629C"   # pink utama
+GTA_ACCENT = "#FBB381"    # peach sunset
+GTA_MUTED = "#C9B6E4"     # lavender
+GTA_COLORS = [            # kategori / cluster pada grafik
+    "#E8629C", "#4CC9B0", "#FBB381", "#9B6BE0", "#F48588", "#7FB3D5",
+    "#BC60A2", "#FFD98A", "#6FE3C8", "#C9B6E4", "#F7A8C8", "#8A7CF0",
+]
+BACKGROUND_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "background.jpg")
+
 st.set_page_config(page_title="GTA VI Topic Explorer", page_icon="🎮", layout="wide")
 
 
@@ -117,6 +127,97 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
+
+@st.cache_resource(show_spinner=False)
+def _background_data_uri():
+    """Gambar latar dibaca sekali dan disisipkan sebagai data URI agar tidak butuh static serving."""
+    try:
+        import base64
+        with open(BACKGROUND_FILE, "rb") as handle:
+            return "data:image/jpeg;base64," + base64.b64encode(handle.read()).decode("ascii")
+    except OSError:
+        return ""
+
+
+_THEME_CSS = """
+<style>
+:root{
+  --gta-bg:#150F2E; --gta-panel-solid:#1B1340; --gta-border:rgba(206,168,238,.34);
+  --gta-text:#F6EEFF; --gta-muted:#C9B8E6; --gta-pink:#E8629C; --gta-peach:#FBB381;
+}
+html,body{background:#150F2E}
+.stApp{__APP_BACKGROUND__ background-color:var(--gta-bg) !important; color:var(--gta-text)}
+[data-testid="stHeader"]{background:transparent !important}
+[data-testid="stAppViewContainer"],[data-testid="stMain"],section.main{background:transparent !important}
+
+/* Sidebar */
+[data-testid="stSidebar"]{background:linear-gradient(180deg,rgba(27,19,64,.93),rgba(21,14,46,.96)) !important;
+  border-right:1px solid rgba(206,168,238,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+[data-testid="stSidebarContent"],[data-testid="stSidebar"] > div:first-child{background:transparent !important}
+
+/* Teks */
+.stApp h1,.stApp h2,.stApp h3,.stApp h4,.stApp h5,.stApp h6{color:var(--gta-text)}
+[data-testid="stCaptionContainer"],[data-testid="stMetricLabel"]{color:var(--gta-muted)}
+.stApp a{color:#F7A8C8}
+.stApp a:hover{color:var(--gta-peach)}
+.stApp code{color:var(--gta-peach);background:rgba(155,107,224,.20)}
+[data-testid="stCode"] pre,.stCodeBlock pre{background:rgba(16,11,38,.88) !important}
+.stApp hr{border-color:rgba(206,168,238,.26) !important}
+
+/* Container, expander, gambar, grafik */
+[data-testid="stVerticalBlockBorderWrapper"]{border-color:rgba(206,168,238,.34) !important}
+[data-testid="stExpander"] details{background:rgba(24,17,52,.66);border:1px solid rgba(206,168,238,.32);border-radius:12px}
+[data-testid="stExpander"] summary:hover{color:var(--gta-pink)}
+[data-testid="stImage"] img{border-radius:10px;border:1px solid rgba(206,168,238,.30)}
+[data-testid="stVegaLiteChart"],[data-testid="stArrowVegaLiteChart"]{border:1px solid rgba(206,168,238,.28);border-radius:12px;overflow:hidden}
+[data-testid="stDataFrame"]{border:1px solid rgba(206,168,238,.28);border-radius:10px;overflow:hidden}
+
+/* Tombol */
+.stButton > button,.stDownloadButton > button,[data-testid="stFormSubmitButton"] > button,
+button[data-testid="stBaseButton-secondary"]{background:rgba(42,29,90,.78);border:1px solid rgba(206,168,238,.42);color:var(--gta-text)}
+.stButton > button:hover,.stDownloadButton > button:hover,button[data-testid="stBaseButton-secondary"]:hover{
+  border-color:var(--gta-pink);color:#fff;background:rgba(232,98,156,.20)}
+.stButton > button[kind="primary"],.stDownloadButton > button[kind="primary"],button[data-testid="stBaseButton-primary"]{
+  background:linear-gradient(90deg,#E8629C,#BC60A2);border:1px solid rgba(255,255,255,.18);color:#fff}
+.stButton > button[kind="primary"]:hover,button[data-testid="stBaseButton-primary"]:hover{filter:brightness(1.08);border-color:rgba(255,255,255,.35)}
+
+/* Input, textarea, select, number, file uploader */
+[data-baseweb="input"],[data-baseweb="textarea"],[data-baseweb="select"] > div{
+  background-color:rgba(18,12,40,.82) !important;border-color:rgba(206,168,238,.38) !important}
+[data-baseweb="base-input"],[data-baseweb="textarea"] textarea,[data-baseweb="base-input"] input{background:transparent !important;color:var(--gta-text) !important}
+[data-baseweb="input"]:focus-within,[data-baseweb="textarea"]:focus-within,[data-baseweb="select"] > div:focus-within{
+  border-color:var(--gta-pink) !important;box-shadow:0 0 0 1px var(--gta-pink) !important}
+[data-baseweb="popover"] ul,[data-baseweb="menu"]{background:var(--gta-panel-solid) !important}
+[data-baseweb="popover"] li:hover,[data-baseweb="menu"] li:hover,[data-baseweb="popover"] li[aria-selected="true"]{background:rgba(232,98,156,.24) !important}
+[data-testid="stFileUploaderDropzone"]{background:rgba(18,12,40,.74);border:1px dashed rgba(206,168,238,.55)}
+
+/* Tab (jika dipakai) */
+button[data-baseweb="tab"][aria-selected="true"]{color:var(--gta-pink)}
+[data-baseweb="tab-highlight"]{background-color:var(--gta-pink) !important}
+
+/* Notifikasi: semua nada memakai warna palet */
+[data-testid="stAlert"] [data-baseweb="notification"]{background:rgba(114,72,172,.26) !important;border:1px solid rgba(206,168,238,.38);border-radius:12px;color:var(--gta-text)}
+[data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) [data-baseweb="notification"]{background:rgba(76,201,176,.16) !important;border-color:rgba(76,201,176,.55)}
+[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) [data-baseweb="notification"]{background:rgba(251,179,129,.16) !important;border-color:rgba(251,179,129,.60)}
+[data-testid="stAlert"]:has([data-testid="stAlertContentError"]) [data-baseweb="notification"]{background:rgba(232,98,156,.20) !important;border-color:rgba(232,98,156,.62)}
+
+/* Halaman Tentang */
+.st-key-gta_about h3{font-size:1.4rem;font-weight:700;margin:1.5rem 0 .55rem;padding-bottom:.3rem;border-bottom:1px solid rgba(206,168,238,.28)}
+.st-key-gta_about p{line-height:1.65;margin-bottom:.6rem}
+.st-key-gta_about ul{margin:.1rem 0 .9rem;padding-left:1.3rem}
+.st-key-gta_about li{line-height:1.6;margin-bottom:.2rem}
+.st-key-gta_about p strong{color:#FFE3EF}
+</style>
+"""
+_background_uri = _background_data_uri()
+_app_background = (
+    "background:linear-gradient(180deg,rgba(21,15,46,.64) 0%,rgba(21,15,46,.80) 50%,rgba(21,15,46,.90) 100%),"
+    f"url('{_background_uri}') center center / cover no-repeat fixed !important;"
+    if _background_uri else
+    "background:linear-gradient(180deg,#2A1D5A 0%,#150F2E 100%) fixed !important;"
+)
+st.markdown(_THEME_CSS.replace("__APP_BACKGROUND__", _app_background), unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------------------
@@ -313,15 +414,15 @@ def render_interpretation(lang, key, heading=None, card_grid=False):
             <style>
             .evaluation-summary-heading{font-size:17px;font-weight:700;line-height:1.3;margin:6px 0 10px;color:inherit}
             .evaluation-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;width:100%;align-items:stretch}
-            .evaluation-card{box-sizing:border-box;min-width:0;min-height:0;border:1px solid rgba(190,190,190,.38);border-radius:10px;background:rgba(255,255,255,.018);padding:11px 14px;color:inherit}
+            .evaluation-card{box-sizing:border-box;min-width:0;min-height:0;border:1px solid rgba(206,168,238,.38);border-radius:10px;background:rgba(24,17,52,.74);padding:11px 14px;color:inherit}
             .evaluation-card-title{font-size:15px;font-weight:700;line-height:1.3;margin:0;color:inherit;overflow-wrap:anywhere}
-            .evaluation-card-divider{height:1px;background:rgba(190,190,190,.38);margin:7px 0 8px}
+            .evaluation-card-divider{height:1px;background:rgba(206,168,238,.38);margin:7px 0 8px}
             .evaluation-card-body{font-size:13.5px;font-weight:400;line-height:1.5;color:inherit;overflow-wrap:anywhere}
             .evaluation-card-body ul{padding-left:1rem;margin:0}
             .evaluation-card-body li{padding-left:2px;margin:0 0 4px}
             .evaluation-card-body li:last-child{margin-bottom:0}
-            .evaluation-card--decision{background:rgba(255,255,255,.045);border-color:rgba(205,190,235,.55)}
-            .evaluation-decision-body{border:1px solid rgba(190,190,190,.34);border-radius:7px;background:rgba(255,255,255,.045);padding:8px 10px}
+            .evaluation-card--decision{background:rgba(46,31,96,.78);border-color:rgba(232,98,156,.60)}
+            .evaluation-decision-body{border:1px solid rgba(206,168,238,.34);border-radius:7px;background:rgba(46,31,96,.78);padding:8px 10px}
             @media(max-width:850px){.evaluation-summary-grid{grid-template-columns:1fr}}
             </style>
             """,
@@ -373,7 +474,7 @@ def render_combined_topic_distribution(datasets):
         return
 
     sizes = pd.DataFrame(distribution_rows)
-    st.altair_chart(alt.Chart(sizes).mark_bar().encode(
+    st.altair_chart(alt.Chart(sizes).mark_bar(color=GTA_PRIMARY).encode(
         x="jumlah:Q", y=alt.Y("topik:N", sort="-x"),
         tooltip=["topik", "jumlah"]), width="stretch")
 
@@ -392,8 +493,8 @@ def render_topic_visualizations(dataset, search_query=""):
         st.caption("Rasio = bagian likes / bagian jumlah komentar. Rasio > 1 berarti topik mendapat bagian likes "
                    "lebih besar daripada bagian komentarnya (lebih disetujui penonton).")
         rule = alt.Chart(pd.DataFrame({"x": [1]})).mark_rule(
-            strokeDash=[4, 4], color="gray").encode(x="x:Q")
-        bars = alt.Chart(likes).mark_bar(color="#e07b39").encode(
+            strokeDash=[4, 4], color=GTA_MUTED).encode(x="x:Q")
+        bars = alt.Chart(likes).mark_bar(color=GTA_ACCENT).encode(
             x=alt.X("rasio_likes_vs_komentar:Q", title="rasio likes vs komentar"),
             y=alt.Y("topik:N", sort="-x"),
             tooltip=["topik", "jumlah_komentar",
@@ -413,7 +514,7 @@ def render_topic_visualizations(dataset, search_query=""):
         sample["teks"] = sample["text"].astype(str).str.slice(0, 120)
         st.altair_chart(alt.Chart(sample).mark_circle(size=12, opacity=0.6).encode(
             x=alt.X("x:Q", axis=None), y=alt.Y("y:Q", axis=None),
-            color=alt.Color("topik:N"),
+            color=alt.Color("topik:N", scale=alt.Scale(range=GTA_COLORS)),
             tooltip=["topik", "teks", "like_count"]).interactive(), width="stretch")
     else:
         st.info("Data untuk peta topik belum tersedia.")
@@ -698,7 +799,8 @@ def render_upload_summary(result, total_uploaded=None):
                         .groupby(["bahasa_terdeteksi", "topik"], dropna=False)
                         .size().reset_index(name="jumlah"))
         chart = alt.Chart(distribution).mark_bar().encode(
-            x="jumlah:Q", y=alt.Y("topik:N", sort="-x"), color="bahasa_terdeteksi:N",
+            x="jumlah:Q", y=alt.Y("topik:N", sort="-x"),
+            color=alt.Color("bahasa_terdeteksi:N", scale=alt.Scale(range=GTA_COLORS[:2])),
             tooltip=["bahasa_terdeteksi", "topik", "jumlah"])
         st.altair_chart(chart, width="stretch")
     else:
@@ -898,34 +1000,34 @@ def render_final_model_conclusions(datasets):
         <style>
         /* Styling netral dibatasi pada Kesimpulan Model Final dan Perbandingan. */
         .final-model-section-title,.language-comparison-title{font-size:27px;font-weight:700;line-height:1.25;color:inherit;margin:8px 0 12px}
-        .final-model-neutral-line,.comparison-neutral-line{height:2px;width:100%;background:rgba(190,190,190,.58);border-radius:2px;margin:0 0 20px}
-        .final-model-single-card{box-sizing:border-box;width:100%;border:1px solid rgba(190,190,190,.42);border-radius:12px;background:rgba(255,255,255,.018);padding:20px 22px;color:inherit;min-width:0}
+        .final-model-neutral-line,.comparison-neutral-line{height:2px;width:100%;background:rgba(206,168,238,.58);border-radius:2px;margin:0 0 20px}
+        .final-model-single-card{box-sizing:border-box;width:100%;border:1px solid rgba(206,168,238,.42);border-radius:12px;background:rgba(24,17,52,.74);padding:20px 22px;color:inherit;min-width:0}
         .final-model-single-header{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:0 0 16px}
         .final-model-language-title{font-size:22px;font-weight:700;line-height:1.3;margin:0;color:inherit}
-        .final-model-config-badge{display:inline-flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;border:1px solid rgba(190,190,190,.38);border-radius:9px;padding:10px 18px;background:rgba(255,255,255,.105);color:inherit;font-size:20px;font-weight:700;text-align:center;overflow-wrap:anywhere}
-        .final-model-config-grid{display:grid;grid-template-columns:minmax(132px,.25fr) minmax(0,1fr);column-gap:14px;row-gap:9px;padding:0 0 16px;border-bottom:1px solid rgba(190,190,190,.35)}
-        .final-model-config-label{font-size:14.5px;line-height:1.45;color:rgba(235,235,235,.72)}
+        .final-model-config-badge{display:inline-flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;border:1px solid rgba(206,168,238,.38);border-radius:9px;padding:10px 18px;background:rgba(155,107,224,.28);color:inherit;font-size:20px;font-weight:700;text-align:center;overflow-wrap:anywhere}
+        .final-model-config-grid{display:grid;grid-template-columns:minmax(132px,.25fr) minmax(0,1fr);column-gap:14px;row-gap:9px;padding:0 0 16px;border-bottom:1px solid rgba(206,168,238,.35)}
+        .final-model-config-label{font-size:14.5px;line-height:1.45;color:rgba(222,208,246,.80)}
         .final-model-config-value{font-size:15px;line-height:1.45;font-weight:600;color:inherit;overflow-wrap:anywhere}
         .final-model-encoder{font-weight:500}
         .final-model-subsection-title{font-size:17px;font-weight:700;line-height:1.35;margin:16px 0 9px;color:inherit}
         .final-model-bullet-list{list-style:disc;padding-left:20px;margin:0;font-size:15px;line-height:1.55;color:inherit}
         .final-model-bullet-list li{margin:0 0 8px;padding-left:2px;overflow-wrap:anywhere}
         .final-model-bullet-list li:last-child{margin-bottom:0}
-        .final-model-bullet-list li::marker{color:rgba(225,225,225,.86)}
-        .language-comparison-card{height:100%;box-sizing:border-box;border:1px solid rgba(190,190,190,.42);border-radius:12px;background:rgba(255,255,255,.018);padding:18px 20px;color:inherit;min-width:0}
+        .final-model-bullet-list li::marker{color:rgba(246,238,255,.90)}
+        .language-comparison-card{height:100%;box-sizing:border-box;border:1px solid rgba(206,168,238,.42);border-radius:12px;background:rgba(24,17,52,.74);padding:18px 20px;color:inherit;min-width:0}
         .language-comparison-card-title{font-size:21px;font-weight:700;line-height:1.3;margin:0 0 18px;color:inherit}
-        .discussion-focus-table,.shared-topic-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:15.5px;line-height:1.45;overflow:hidden;border:1px solid rgba(190,190,190,.4);border-radius:9px}
-        .discussion-focus-table th,.discussion-focus-table td,.shared-topic-table th,.shared-topic-table td{padding:12px 13px;border-right:1px solid rgba(190,190,190,.4);border-bottom:1px solid rgba(190,190,190,.4);vertical-align:middle;overflow-wrap:anywhere}
+        .discussion-focus-table,.shared-topic-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:15.5px;line-height:1.45;overflow:hidden;border:1px solid rgba(206,168,238,.4);border-radius:9px}
+        .discussion-focus-table th,.discussion-focus-table td,.shared-topic-table th,.shared-topic-table td{padding:12px 13px;border-right:1px solid rgba(206,168,238,.4);border-bottom:1px solid rgba(206,168,238,.4);vertical-align:middle;overflow-wrap:anywhere}
         .discussion-focus-table tr:last-child th,.discussion-focus-table tr:last-child td,.shared-topic-table tbody tr:last-child td{border-bottom:0}
         .discussion-focus-table th:last-child,.discussion-focus-table td:last-child,.shared-topic-table th:last-child,.shared-topic-table td:last-child{border-right:0}
-        .discussion-focus-table th{width:25%;background:rgba(255,255,255,.12);color:inherit;font-weight:700;text-align:center}
-        .discussion-focus-table td{background:rgba(255,255,255,.018);color:inherit}
-        .shared-topic-table thead th{background:rgba(255,255,255,.12);color:inherit;font-weight:700;text-align:center}
+        .discussion-focus-table th{width:25%;background:rgba(155,107,224,.30);color:inherit;font-weight:700;text-align:center}
+        .discussion-focus-table td{background:rgba(24,17,52,.74);color:inherit}
+        .shared-topic-table thead th{background:rgba(155,107,224,.30);color:inherit;font-weight:700;text-align:center}
         .shared-topic-table thead th:first-child{text-align:left;width:54%}
-        .shared-topic-table td{background:rgba(255,255,255,.018);color:inherit}
+        .shared-topic-table td{background:rgba(24,17,52,.74);color:inherit}
         .shared-topic-table td:first-child{text-align:left}
         .shared-topic-table td:not(:first-child){text-align:center;font-weight:600}
-        .comparison-likes-note{font-size:14px;line-height:1.5;color:inherit;margin:13px 1px 0;padding-top:11px;border-top:1px solid rgba(190,190,190,.28)}
+        .comparison-likes-note{font-size:14px;line-height:1.5;color:inherit;margin:13px 1px 0;padding-top:11px;border-top:1px solid rgba(206,168,238,.28)}
         .comparison-likes-note strong{color:inherit}
         @media(max-width:900px){.final-model-single-card{padding:17px}.final-model-language-title{font-size:20px}.final-model-config-badge{font-size:18px}}
         </style>
@@ -1016,43 +1118,77 @@ def render_evaluation(datasets):
 # ---------------------------------------------------------------------------
 def render_about():
     st.title("Tentang GTA VI Topic Explorer")
-    st.markdown(
-        "Aplikasi ini merupakan prototipe Final Project mata kuliah **Text Mining**, "
-        "Program Studi Sains Data, Institut Teknologi Sepuluh Nopember.  \n"
-        "Kategori penelitian: **Text Clustering / Topic Modelling**.\n\n"
-        "**Deskripsi proyek:** aplikasi mengeksplorasi komentar YouTube tentang *Grand Theft Auto VI* "
-        "untuk mengidentifikasi topik pembicaraan penonton dan melihat topik yang memperoleh respons "
-        "likes. Komentar bahasa Inggris dan Indonesia dianalisis menggunakan model final masing-masing.\n\n"
-        "**Sumber data:** komentar utama (top-level) video YouTube tentang GTA VI yang diperoleh melalui "
-        "YouTube Data API v3. Kriteria dan periode pengambilan mengikuti dataset penelitian yang tersimpan.\n\n"
-        "**Metodologi penelitian:** scraping komentar -> preprocessing (case folding, cleaning, normalisasi "
-        "slang, stopword removal, stemming/lemmatization) -> representasi teks (BoW, TF-IDF, sentence "
-        "embeddings) -> clustering/topic modelling (K-Means, LDA, BERTopic) -> evaluasi (silhouette, "
-        "Davies-Bouldin Index, coherence, dan topic diversity).\n\n"
-        "**Tahapan penelitian:** pengumpulan data, preprocessing dan EDA, skenario pengujian, pemodelan final, "
-        "evaluasi, dan penyajian hasil melalui aplikasi ini."
-    )
+    with st.container(key="gta_about"):
+        st.markdown(
+            "Aplikasi ini merupakan prototipe Final Project mata kuliah **Text Mining**, "
+            "Program Studi Sains Data, Institut Teknologi Sepuluh Nopember.\n\n"
+            "### Deskripsi Proyek\n\n"
+            "Aplikasi mengeksplorasi komentar YouTube tentang *Grand Theft Auto VI* untuk mengidentifikasi "
+            "topik pembicaraan penonton dan melihat topik yang memperoleh respons likes. Komentar berbahasa "
+            "Inggris dan Indonesia dianalisis menggunakan model final masing-masing.\n\n"
+            "### Tujuan dan Manfaat Aplikasi\n\n"
+            "Aplikasi ini bertujuan membantu memahami topik yang banyak dibicarakan penonton tentang GTA VI "
+            "di YouTube, mengetahui topik yang memperoleh respons likes, serta menyajikan ringkasan percakapan "
+            "tanpa harus membaca ribuan komentar satu per satu.\n\n"
+            "**1. Publik dan Calon Pemain**\n\n"
+            "- Memperoleh gambaran mengenai topik yang sering dibicarakan komunitas GTA VI.\n"
+            "- Membaca contoh komentar representatif dari setiap topik.\n"
+            "- Membandingkan pola pembicaraan komunitas berbahasa Inggris dan Indonesia.\n\n"
+            "**2. Perusahaan, Pemasar, dan Analis Media**\n\n"
+            "- Mengidentifikasi tema percakapan yang banyak mendapat perhatian audiens.\n"
+            "- Melihat topik dengan jumlah likes tinggi sebagai indikator respons audiens.\n"
+            "- Memanfaatkan hasil eksplorasi sebagai masukan awal dalam memahami perhatian audiens terhadap suatu produk.\n\n"
+            "**3. Game Developer, Publisher, dan Tim Komunitas**\n\n"
+            "- Mengidentifikasi aspek permainan yang sering dibicarakan, seperti gameplay, grafik, performa, dan cerita.\n"
+            "- Mengetahui topik yang memperoleh banyak respons sebagai bahan pertimbangan dalam memahami perhatian komunitas.\n"
+            "- Mengeksplorasi topik dari komentar baru melalui fitur Input & Prediksi.\n\n"
+            "**4. Akademisi dan Peneliti**\n\n"
+            "- Menunjukkan penerapan metode Text Clustering dan Topic Modelling pada komentar media sosial berbahasa campuran.\n"
+            "- Membandingkan hasil penerapan berbagai representasi teks dan algoritma clustering.\n"
+            "- Menyajikan hasil evaluasi model secara terstruktur sebagai bahan pembelajaran dan penelitian.\n\n"
+            "### Sumber Data\n\n"
+            "Komentar utama (*top-level comments*) dari video YouTube tentang GTA VI yang diperoleh melalui "
+            "YouTube Data API v3. Kriteria pengumpulan dan periode pengambilan data mengikuti dataset penelitian."
+        )
 
-    log_path = os.path.join(ROOT, "data", "raw", "scrape_log.csv")
-    if os.path.exists(log_path):
-        log = pd.read_csv(log_path)
-        if "scraped_at" in log.columns and log["scraped_at"].notna().any():
-            dates = pd.to_datetime(log["scraped_at"], errors="coerce").dropna()
-            if len(dates):
-                st.markdown(f"**Periode scraping:** {dates.min():%Y-%m-%d} s/d {dates.max():%Y-%m-%d}")
-        st.markdown("**Sumber video:**")
-        available_columns = [column for column in
-                             ["title", "channel", "video_type", "kept_after_release"]
-                             if column in log.columns]
-        if available_columns:
-            st.dataframe(log[available_columns].rename(
-                columns={"kept_after_release": "komentar"}), width="stretch", hide_index=True)
-        else:
-            st.info("Detail sumber video belum tersedia pada log scraping.")
-    else:
-        st.info("File log scraping tidak disertakan pada paket proyek ini; periode dan daftar sumber video tidak dapat ditampilkan dari file yang tersedia.")
+        # Periode dan daftar video hanya tampil bila log scraping tersedia (fungsi lama dipertahankan).
+        log_path = os.path.join(ROOT, "data", "raw", "scrape_log.csv")
+        if os.path.exists(log_path):
+            log = pd.read_csv(log_path)
+            if "scraped_at" in log.columns and log["scraped_at"].notna().any():
+                dates = pd.to_datetime(log["scraped_at"], errors="coerce").dropna()
+                if len(dates):
+                    st.markdown(f"**Periode scraping:** {dates.min():%Y-%m-%d} s/d {dates.max():%Y-%m-%d}")
+            st.markdown("**Sumber video:**")
+            available_columns = [column for column in
+                                 ["title", "channel", "video_type", "kept_after_release"]
+                                 if column in log.columns]
+            if available_columns:
+                st.dataframe(log[available_columns].rename(
+                    columns={"kept_after_release": "komentar"}), width="stretch", hide_index=True)
+            else:
+                st.info("Detail sumber video belum tersedia pada log scraping.")
 
-    st.markdown("**Anggota kelompok:** (isi nama dan NRP sesuai pembagian tugas kelompok).")
+        st.markdown(
+            "### Metodologi Penelitian\n\n"
+            "Scraping komentar → preprocessing (case folding, cleaning, normalisasi slang, stopword removal, "
+            "stemming/lemmatization) → representasi teks (BoW, TF-IDF, sentence embeddings) → "
+            "clustering/topic modelling (K-Means, LDA, BERTopic) → evaluasi (Silhouette Score, "
+            "Davies-Bouldin Index, coherence, dan topic diversity).\n\n"
+            "### Tahapan Penelitian\n\n"
+            "Pengumpulan data, preprocessing dan EDA, skenario pengujian, pemodelan final, evaluasi, dan "
+            "penyajian hasil melalui aplikasi.\n\n"
+            "### Batasan Analisis\n\n"
+            "- Hasil analisis hanya merepresentasikan komentar YouTube dari video yang termasuk dalam dataset penelitian.\n"
+            "- Aplikasi mengidentifikasi topik pembicaraan, bukan menentukan sentimen positif atau negatif.\n"
+            "- Jumlah likes digunakan sebagai indikator respons terhadap komentar, bukan ukuran langsung kepuasan atau persetujuan penonton.\n"
+            "- Hasil clustering bersifat eksploratif sehingga interpretasi topik tetap memerlukan pemahaman manusia.\n\n"
+            "### Anggota Kelompok\n\n"
+            "- Sharliz Mayalpen Zafirah – 5052241003\n"
+            "- Athaya Salsabila Alhen – 5052241004\n"
+            "- Nabila Chesaria Octavia Putri – 5052241006\n"
+            "- Amelia Widiastuti – 5052241007"
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -1087,18 +1223,18 @@ with st.sidebar.expander("Informasi Model", expanded=False):
         """
         <style>
         .gta-sidebar-model-stack{display:flex;flex-direction:column;gap:15px;width:100%}
-        .gta-sidebar-model-card{box-sizing:border-box;width:100%;border:1px solid rgba(190,190,190,.4);border-radius:11px;background:rgba(255,255,255,.018);padding:15px 15px 16px;color:inherit}
-        .gta-sidebar-model-label{display:inline-block;margin:0 0 9px;padding:5px 9px;border:1px solid rgba(190,190,190,.4);border-radius:8px;background:rgba(255,255,255,.08);font-size:19px;font-weight:700;line-height:1.25;color:inherit}
+        .gta-sidebar-model-card{box-sizing:border-box;width:100%;border:1px solid rgba(206,168,238,.4);border-radius:11px;background:rgba(24,17,52,.74);padding:15px 15px 16px;color:inherit}
+        .gta-sidebar-model-label{display:inline-block;margin:0 0 9px;padding:5px 9px;border:1px solid rgba(206,168,238,.4);border-radius:8px;background:rgba(155,107,224,.24);font-size:19px;font-weight:700;line-height:1.25;color:inherit}
         .gta-sidebar-model-row{display:grid;grid-template-columns:31px 1px minmax(0,1fr);gap:11px;align-items:center;margin-top:12px;min-width:0}
         .gta-sidebar-model-icon{width:27px;height:27px;color:inherit;display:flex;align-items:center;justify-content:center}
         .gta-sidebar-model-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-        .gta-sidebar-model-separator{width:1px;min-height:34px;background:rgba(190,190,190,.5)}
+        .gta-sidebar-model-separator{width:1px;min-height:34px;background:rgba(206,168,238,.5)}
         .gta-sidebar-model-copy{font-size:14.5px;line-height:1.5;min-width:0;overflow-wrap:anywhere}
         .gta-sidebar-model-copy strong{font-weight:700}
-        .gta-sidebar-model-notice{box-sizing:border-box;width:100%;display:grid;grid-template-columns:31px 1px minmax(0,1fr);gap:11px;align-items:center;border:1px dashed rgba(190,190,190,.5);border-radius:10px;background:rgba(255,255,255,.012);padding:14px 15px;margin-top:1px}
+        .gta-sidebar-model-notice{box-sizing:border-box;width:100%;display:grid;grid-template-columns:31px 1px minmax(0,1fr);gap:11px;align-items:center;border:1px dashed rgba(206,168,238,.5);border-radius:10px;background:rgba(24,17,52,.60);padding:14px 15px;margin-top:1px}
         .gta-sidebar-model-notice .gta-sidebar-model-separator{min-height:58px}
         .gta-sidebar-model-notice-title{font-size:15.5px;font-weight:700;line-height:1.35;margin:0 0 4px}
-        .gta-sidebar-model-notice-copy{font-size:13.5px;line-height:1.5;color:rgba(225,225,225,.78);margin:0}
+        .gta-sidebar-model-notice-copy{font-size:13.5px;line-height:1.5;color:rgba(222,208,246,.82);margin:0}
         </style>
         """,
         unsafe_allow_html=True,
