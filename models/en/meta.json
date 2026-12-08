@@ -1,0 +1,315 @@
+{
+  "method": "bertopic",
+  "representation": "embedding",
+  "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+  "n_docs": 25398,
+  "cluster_names": {
+    "0": "Review, skor, dan hype",
+    "1": "Kesan umum & perbandingan RDR2/GTA V",
+    "2": "Reaksi momen gameplay",
+    "3": "Performa konsol & versi PC",
+    "4": "Apresiasi untuk kreator video",
+    "5": "Karakter Jason & Lucia",
+    "6": "Misi & alur cerita",
+    "7": "Pilihan ending",
+    "8": "Sistem combat & criminal profile"
+  },
+  "top_words": {
+    "0": [
+      "review",
+      "rockstar",
+      "people",
+      "play",
+      "good",
+      "score",
+      "perfect",
+      "world",
+      "buy",
+      "fun"
+    ],
+    "1": [
+      "rdr2",
+      "play",
+      "story",
+      "good",
+      "people",
+      "year",
+      "rockstar",
+      "online",
+      "world",
+      "red dead"
+    ],
+    "2": [
+      "car",
+      "drive",
+      "charlie",
+      "steal",
+      "plane",
+      "theft",
+      "auto",
+      "florida",
+      "driver",
+      "grand"
+    ],
+    "3": [
+      "ps5",
+      "fps",
+      "pro",
+      "series",
+      "xbox",
+      "pc",
+      "ps5 pro",
+      "console",
+      "30fps",
+      "frame"
+    ],
+    "4": [
+      "watch",
+      "thank",
+      "brad",
+      "jack",
+      "love",
+      "music",
+      "speed",
+      "youtube",
+      "hour",
+      "thanks"
+    ],
+    "5": [
+      "jason",
+      "lucia",
+      "jason lucia",
+      "character",
+      "ending",
+      "ending jason",
+      "lucia jason",
+      "personality",
+      "prison",
+      "die"
+    ],
+    "6": [
+      "chapter",
+      "mission",
+      "story",
+      "main",
+      "hour",
+      "main mission",
+      "slow",
+      "character",
+      "ending",
+      "end"
+    ],
+    "7": [
+      "ending",
+      "good ending",
+      "clyde",
+      "bonnie",
+      "bonnie clyde",
+      "mendez",
+      "happy",
+      "happy ending",
+      "die",
+      "profile"
+    ],
+    "8": [
+      "shoot",
+      "kill",
+      "aim",
+      "cop",
+      "professional",
+      "criminal",
+      "house",
+      "profile",
+      "criminal profile",
+      "head"
+    ]
+  },
+  "representative_docs": {
+    "0": [
+      "The funny thing is the game isn't a failure or a masterpiece, it's mid. And I think the game being mediocre is harder for people to accept.",
+      "Your critique is definitely my same critique ngl. Game is absolutely phenomenal from a gameplay standpoint/ the immersion/ random events/ lively npcs and world overall… it’s just leagues above anything you will EVER play… so much so, no game is choking to compete with this game amount of depth and detail for atleast 15 years. (Unless there’s gaming companies magically pull 4+ billion dollars out of their a**es to fight back rockstar )",
+      "Its a 6/10 tops. But considering its the most hyped game in history, by a studio that used to never miss, it might as well be a zero. Biggest disappointment in gaming history. Everything in the game has been in pervious rockstar games, except this one has less features. Theres basically zero endgame content. Now if the story wasnt complete ass, it could make up for some of that, but the story is complete ass. This game is basically no different than Mafia 3. A souless gta clone.",
+      "disagree, but you also like IV. so i think i've realised i cannot take your opinion on games anymore :( (I've only got 13 hours on this so far, but still feels like a grind) PS: Driving in this game is trash. ruined the game for me. Even 13 hours in, i'm waiting for it to get fun and aside from some OK strangers and freaks everything else is just annoying.",
+      "I 100% agree, I dont even want to play this otherwise masterpiece of a game anymore because of this. It almost makes me feel like this was all a training session for online and grinding for cash to buy hella expensive in game shit."
+    ],
+    "1": [
+      "GTA 6 is one of the most technically impressive games ever made, they set a new unachievable bar that it’s gonna take years for the rest of the industry to catch up to. It’s RDR2 set in the modern era with a GTA soul basically and I don’t give a shit about people’s expectations or even my own for that matter. There are some parts of the story that stutter a little, and Jason might be a little dull sometimes, but he is a former special ops mercenary with a shitty family life who’s never been loved, I wouldn’t expect him to be anything different because that’s what those people are like in real life.",
+      "I agree with you I’m having a blast with GTA6, I’m surprised about all the hate this game is getting. I haven’t had as much fun with a game since, I know it’s an older game now but the last of us part II remastered. Is an amazing game if you haven’t played it.",
+      "I am not really a huge GTA fan. I never finished most previous game, GTA V and RDR2. They were fun for a while. Been watching tons of this game and it can look fun, but I can see and hear the frustration points. I was disappointed at Cyberpunk 2077 because it wasn't what they said it will be and what I thought it would be. Bugs aside C77 is flawed with features and interaction to this day. But I can see where they focused on and maybe it's fine. GTA 6 should be fun but it is still very much not a 99/100 game. The good stuff, randomness, random encounters that surprise you, that's what I hope will carry over the weak parts in mechanics and story.",
+      "Perfectly captured my thoughts on GTA6: the gameplay is extremely reductive (Uncharted-like main missions, middle of the pack gun and vehicle play, and otherwise only minigames/QTEs) and an open world that is just more of the same, but bigger and with higher visual fidelity. The perceived innovation is huge but any critical viewer will see it is all smoke and mirrors for just more time and effort on making the same thing again and again (like any Rockstar games in the last 20 years). Sad thing is, though, that the general public eats this up. They love the things that don't matter (visual fidelity, realism, simple reductive gameplay, being part of the \"biggest game of the decade\") and have no eye for what actually matters (fun/innovative gameplay, unexpected art direction, creativity in spite of budget, etc.). Rockstar is really everything I hate about the gaming industry, with their high budget uninspired games, largely as a result of appealing to as many people as possible. And I hate that their games are always looked at through rose-tinted glasses, both by the public and the \"professional\" media.",
+      "Let it be said, 60 plus hours deep into GTA6 and finding the game to be a great time despite not initially planning to buy it because GTA5 left me feeling that Rockstar's games weren't for me anymore, this video resonated with me a ton. When I saw the overwhelming critical consensus landing at a 99 metascore with over 100 reviews, it didn't make me think \"woah, this must be the greatest game of all time!\", it instead had me think \"there's really not a single dissenting voice among the critics? not one?\" I almost find GTA6's reviews to say less about the game itself and more how toothless gaming criticism can be, there's a reason a 7 out of 10 is seen as a bad game to many when in reality it should mean a simply good game, and it's because gaming media is so afraid to use the full scale or move out of lockstep with the zeitgeist. In some cases very understandable when you consider the vitriolic response to being the dissenting review can lead to targeted abuse, and yet partly we're here now because incredibly high scores are so normalised that people are even right now monitoring the late reviews trickling in for GTA6 begging to not lower the aggregate by one number, with the same happening for Ocarina of Time a week prior. I can't help but keep looking back to Wolverine earlier this year, and how a fair amount of even the 7 and 8 scores read like they experienced a game significantly more flawed than the rating they gave it implied, like the fact it was a big budget AA outing shielded it from dropping any lower than a 6. I remember myself playing Metroid Prime 4 and being massively disappointed, and when my friends asked me how I'd rate it, I think I was at a 3 out of 5 to which they rightfully pointed out seemed much more generous than how I'd been describing it, even I can fall into the same scenario of struggling to bring the hammer down for various reasons. Well to wrap up before going full essay here, we're about to enter the third year in a row I think where the majority of Game of the Year awards across gaming media are going to be awarded to one title so far ahead of any other that the tally between it and second place will be gargantuan, and such a thing is celebrated as a monumental achievement to be praised, as opposed to questioning the conformity, the unheard voices who favour genres typically snubbed from awards season, and how other games just as great as GTA6 are overshadowed. And then one site will give it to a cool under the radar indie title that resonated with them ,and get picked apart by those angered that GTA6 didn't get its 503rd award."
+    ],
+    "2": [
+      "The RydeMe driver getting mad about the door is so funny, and the six-pack bottles not breaking on the eagle got me",
+      "ngeracunin om ded ngeracunin yang nonton",
+      "dude got FLUNGG, holy shit",
+      "It might be in the comments but anyone else push Donnie's car into the water? No need to cause boom boom lol",
+      "dude. moses literally told you he has a car in the back you can use. No need to be stealing that heap across the street every time."
+    ],
+    "3": [
+      "Will recommend everybody to not buy consoles just for gta 6, wait till it comes on pc, don’t ruin your experience, i already had ps5 slim but the games runs so bad, barely get 30 fps, even slightl hiccups like crossing through trees or driving a bit faster or trying to do some quick action, drops frames to 18-20 fps, for me that literally ruins experience, even rdr 2 on ps4 slim wasn’t that bad for me compared to fps drops on ps5 slim with gta 6",
+      "I am so sick of hearing you guys say the ps5 version is good. it runs like SHIT. I own a ps5 AND gta6 , as soon as you move the camera it becomes a blurry mess, so much that you can't even read a freaking sign on the side of the road. I have tried the serie x version at my friends house and while it is not perfect its possible to enjoy the game. On base ps5 its not something even possible. You people should know better, if you all think base ps5 is ok then I should probably stop watching your channel as you have no idea what good is.",
+      "Dudes paying 1200 for PS5 pro just to have slightly more stable 30 FPS and 5% better graphics. Just wait for the damn PC version, set everything to low settings and play at 60. I'm on a 3060ti 8GB, I'm sure it can play it just fine.",
+      "Absolutely love the game, but on the base ps5 it will sometimes dip into 25-30 fps and oh boy is it rough as a PC gamer with a 5090. Last time I had to settle for this performance must be ages ago, so cant wait for my second playthrough on pc!",
+      "They will probably push some updates out that will maybe fix some things. But yeah, I also have a base PS5, and it's not really that bad if you ask me. I'm mostly a PC gamer and I'm used to 60 FPS or more, but I'm fine with GTA VI 30 FPS."
+    ],
+    "4": [
+      "i enjoyed watchting this alot hahaha",
+      "Love The Start Of This Video Also 32Hrs.. That's Literally Days Stuck To playing The Game",
+      "Finally a fun video took you long enough",
+      "bro ,you nailed it man! Eagerly waiting for this masterpiece video",
+      "omg i loved watching all of this! Thank you on behalf of people who cant play it yet *cries in PC only*"
+    ],
+    "5": [
+      "Ive beaten the game and like the gameplay a lot but the story is just pretty meh imo. I don't get how we're supposed to give a damn about Lucia. She's a piece of shit and Jason is pretty boring. And it just seems like they didn't take risks in the story. Only 1 or 2 characters that you care about die. Everyone you hate lives besides 1 guy. Boobie and mattia should be dead. You don't go after boobie because he's too connected then proceed to steal 2 billion and 2 helis from the coast guard. Alot of it just doesn't make sense. It definitely doesn't deserve a 1/10 but it's certainly not even 9/10",
+      "Is there an ending where Jason escapes and pins Lucia for everything",
+      "For what this world provides, the story is unfortunately the weakest link. I would have been more accepting of Jason’s lack of depth, if when you switched to Lucia, she became more quiet, while Jason became more boisterous and opinionated, and vice versa. If the goal was to dull the character you’re currently occupying to make room for your own internal dialogue, the formula should have been designed for both characters as you play them. Unfortunately we all have to be honest though, and the magical writing of Red Dead, and GTA5, GTA4, is unquestionably gone. Their saving grace is that the game felt like GTA, except for when it came to the protagonists, and going from three hardened badasses with tons of aura in GTA5, we get a mannequin, and a parrot for this iteration.",
+      "Jason’s character is SO good! The biggest mistake one could make while playing is look at Jason and Lucia as 2 protagonists. Jason’s character is fleshed out best when with Lucia. This game has one protagonist: Jason + Lucia. There are so many conversations where Lucia literally talks to Jason about his lack of personality in a lovingly mocking way, and we understand why he is the way he is. As a combat vet, Jason’s primary personality is survival - he is trained to kinda always be on a mission, and he himself recognizes that he isn’t the way he should be. He is raised by an abusive mother, an absent father, and a racist grandma. All his life he’s found it best to… just survive. During Lucia’s meditation sessions, we also understand what he feels about her, about her having the ability to naturally attract people. He doubts himself, feels he doesn’t deserve love, and when he is still showed love by Lucia - he lets her know… “I fucking Love you Lu!”",
+      "It's a amazing game and worth the wait, Jason and Lucia are amazing characters but i don't agree with you that Jason don't have character growth he does he trust Lucia more and he is a former soldier and probably has ptsd and therfore is more reluctant to speak because he is always trying to read the room and situation."
+    ],
+    "6": [
+      "8/10. it’s a great game but man the main story can really drag out and the story is not compelling enough to finish mundane missions.",
+      "If you don't like this game, you're not done with the story mission I only don't like the ending credits but eh I'm in free roam now so",
+      "It's a very good game in terms of graphics, mission design, fun, content, depth of world, Lucia and Jason's relationship, freedom to do many things, realism, but the end of chapter 4 and the entire chapter 5 except the final mission are very disappointing and ruin the story. I give the game in total a 8/10. Possibly a 7.5 if I'm being strict. If they finished the story in a better way and developed the villain's better plus gave cal more screen time through things like hangouts and missions it would be closer to a 9. If they didn't remove being able to call whoever, taxi missions, buying cars and businesses, hangouts and other features it would be a 10.",
+      "That mission at the end of chapter 1….. Insane! Just gives me so much hunger for the rest of the game! I like that it’s not straight into madness, it’s immersive, how gaming should be.",
+      "Guys I am loving the game BUT, to be fair, sometimes the main story loses itself. There are some insane mission but even extremly boring ones. I am not even that concern about the boring mission tho but about the fact that sometimes the main plot is write very poorly. I don't know why but in multiple occasion i was like ok now they have really hooked me and in about no time the story completly loses itself. The main example I have for this is chapter 5. I will not make spoilers but the start of the chapter is PERFECT and then, 1 mission later i am like for real? All that tension, all that magnificent build up for that? Unfortunatly english is not my first language so i am unable too espress my tougth like i would, i hope what i writed made sense."
+    ],
+    "7": [
+      "I got the good ending first try thank goodness i wasn't mentally prepared to see those endings",
+      "I got the worst ending and I was so sad but it’s good to see this is the true ending",
+      "Apparently I got the worst ending lol",
+      "I thought i fucked the ending up and had to do it again for the epilogue but realized i did get the “good ending” and it was for absolutely nothing",
+      "I spoiled myself to get the best ending (not by this video) roughly bc i couldn't handle losing either of them or have a bad ending. Enough already rockstar we already had that in rdr2, thankfully i got the good ending and a happy family"
+    ],
+    "8": [
+      "You know honestly I have professional and I was just one shotting people and yes, it does give me casualties but as long as you do like a robbery that’s really clean after it doesn’t really matter",
+      "Yeah I agree. This feature does slightly bother me as well. It's much cooler to be able to headshot enemies and the whole enemy gang being none the wiser of you being in and out with the valuables. But you get punished for it. I understand keeping it that way for robberies since clerks and staff are innocent but you should be able to wipe out the criminal gang areas without your profile being effected. Both mine have become hardened and before then they were professional throughout. Oh well I'm sure it'll fixes if I just do more stealth and clean getaways.",
+      "When I’m raiding gang hideouts, I go stealth mode. A pistol with the silencer and I’m hitting damn near everyone in there with a headshot and the game still has me as a professional. Robbing stores I do go for knee or hand shots. Also the game doesn’t penalize you as harshly for killing if it’s someone that’s already shooting at you.",
+      "Other than the 30 FPS this is the biggest flaw to me. Luckily you don’t get super punished for killing people actively shooting at you. But the criminal profile is just not GTA and it’s a worse version of Red Dead’s. Like me running over grave stones hurts me and petting dogs helps, kind of ridiculous. Should have been based purely on actual decisions vs killing criminals in a way they don’t like",
+      "This I can agree with. I still sneak in a few head shots lol, but realistically, keeping all enemies alive as a criminal isn't really professional. You always sort out loose ends."
+    ]
+  },
+  "likes": [
+    {
+      "cluster": 1,
+      "jumlah_komentar": 3969,
+      "pct_komentar": 15.627214741318213,
+      "total_likes": 259541,
+      "pct_likes": 23.277992184494014,
+      "pct_disukai": 49.55908289241622,
+      "pct_likes_10plus": 17.762660619803476,
+      "median_likes": 0.0,
+      "mean_likes": 65.3920382968002,
+      "rasio_likes_vs_komentar": 1.4895803615565104
+    },
+    {
+      "cluster": 2,
+      "jumlah_komentar": 3197,
+      "pct_komentar": 12.5876053232538,
+      "total_likes": 175877,
+      "pct_likes": 15.774245423390731,
+      "pct_disukai": 41.91429465123554,
+      "pct_likes_10plus": 14.732561776665623,
+      "median_likes": 0.0,
+      "mean_likes": 55.01313731623397,
+      "rasio_likes_vs_komentar": 1.2531569761128487
+    },
+    {
+      "cluster": 4,
+      "jumlah_komentar": 2972,
+      "pct_komentar": 11.701708795968187,
+      "total_likes": 158570,
+      "pct_likes": 14.221996604371625,
+      "pct_disukai": 45.423956931359356,
+      "pct_likes_10plus": 15.309555854643339,
+      "median_likes": 0.0,
+      "mean_likes": 53.35464333781965,
+      "rasio_likes_vs_komentar": 1.2153777582699545
+    },
+    {
+      "cluster": 0,
+      "jumlah_komentar": 4077,
+      "pct_komentar": 16.05244507441531,
+      "total_likes": 198826,
+      "pct_likes": 17.832520002905927,
+      "pct_disukai": 48.54059357370616,
+      "pct_likes_10plus": 16.801569781702234,
+      "median_likes": 0.0,
+      "mean_likes": 48.76772136374785,
+      "rasio_likes_vs_komentar": 1.1108912019470314
+    },
+    {
+      "cluster": 5,
+      "jumlah_komentar": 2573,
+      "pct_komentar": 10.130718954248366,
+      "total_likes": 119010,
+      "pct_likes": 10.673896801956657,
+      "pct_disukai": 49.82510687912942,
+      "pct_likes_10plus": 15.973571706179557,
+      "median_likes": 0.0,
+      "mean_likes": 46.25340069957248,
+      "rasio_likes_vs_komentar": 1.0536169101286248
+    },
+    {
+      "cluster": 7,
+      "jumlah_komentar": 1843,
+      "pct_komentar": 7.256476887943933,
+      "total_likes": 66279,
+      "pct_likes": 5.944502194243217,
+      "pct_disukai": 40.42322300596853,
+      "pct_likes_10plus": 12.425393380358111,
+      "median_likes": 0.0,
+      "mean_likes": 35.96256104177971,
+      "rasio_likes_vs_komentar": 0.8191994939196376
+    },
+    {
+      "cluster": 6,
+      "jumlah_komentar": 2228,
+      "pct_komentar": 8.772344279077092,
+      "total_likes": 72017,
+      "pct_likes": 6.459138105928179,
+      "pct_disukai": 43.447037701974864,
+      "pct_likes_10plus": 12.881508078994614,
+      "median_likes": 0.0,
+      "mean_likes": 32.32360861759425,
+      "rasio_likes_vs_komentar": 0.7363069551811665
+    },
+    {
+      "cluster": 8,
+      "jumlah_komentar": 1463,
+      "pct_komentar": 5.760296086306008,
+      "total_likes": 21513,
+      "pct_likes": 1.9294810679816283,
+      "pct_disukai": 34.99658236500342,
+      "pct_likes_10plus": 9.295967190704033,
+      "median_likes": 0.0,
+      "mean_likes": 14.704716336295284,
+      "rasio_likes_vs_komentar": 0.33496213372930556
+    },
+    {
+      "cluster": 3,
+      "jumlah_komentar": 3076,
+      "pct_komentar": 12.11118985746909,
+      "total_likes": 43330,
+      "pct_likes": 3.8862276147280226,
+      "pct_disukai": 40.377113133940185,
+      "pct_likes_10plus": 12.971391417425227,
+      "median_likes": 0.0,
+      "mean_likes": 14.086475942782835,
+      "rasio_likes_vs_komentar": 0.32087909284415583
+    }
+  ],
+  "lang": "en",
+  "config": "bertopic_k",
+  "k": 9,
+  "evaluation": {
+    "silhouette": 0.037673041224479675,
+    "davies_bouldin": 5.026239387887884,
+    "calinski_harabasz": 412.97613525390625,
+    "coherence_cv": 0.6533296901851275,
+    "topic_diversity": 0.8666666666666667,
+    "n_clusters": 9.0,
+    "outlier_pct": 0.0,
+    "largest_cluster_pct": 16.05244507441531
+  }
+}

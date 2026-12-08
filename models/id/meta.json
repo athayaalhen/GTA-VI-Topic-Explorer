@@ -1,0 +1,379 @@
+{
+  "method": "bertopic",
+  "representation": "embedding",
+  "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+  "n_docs": 4730,
+  "cluster_names": {
+    "0": "Interaksi personal dengan streamer",
+    "1": "Antusiasme & nostalgia seri GTA",
+    "2": "Preferensi kreator & gaya bermain",
+    "3": "Platform (PC/PS5) & dampak industri",
+    "4": "Jadwal live, replay & episode",
+    "5": "Momen siaran langsung",
+    "6": "Objek & misteri dunia game",
+    "7": "Uang, gaji & nilai rupiah",
+    "8": "Indonesia di mata dunia",
+    "9": "Karakter Jason & Lucia",
+    "10": "Easter egg"
+  },
+  "top_words": {
+    "0": [
+      "makan",
+      "misteri",
+      "windah",
+      "dugong",
+      "mandi",
+      "minum",
+      "lupa",
+      "ending",
+      "tonton",
+      "sehat"
+    ],
+    "1": [
+      "main",
+      "rilis",
+      "andreas",
+      "gibran",
+      "san",
+      "san andreas",
+      "cerita",
+      "tunggu",
+      "hidup",
+      "dunia"
+    ],
+    "2": [
+      "ej",
+      "main",
+      "gameplay",
+      "nikmat",
+      "fps",
+      "tonton",
+      "suka",
+      "channel",
+      "streaming",
+      "youtuber"
+    ],
+    "3": [
+      "pc",
+      "beli",
+      "rockstar",
+      "ps5",
+      "rilis",
+      "developer",
+      "main",
+      "world",
+      "versi",
+      "indie"
+    ],
+    "4": [
+      "jam",
+      "live",
+      "replay",
+      "part",
+      "tonton",
+      "tunggu",
+      "episode",
+      "pagi",
+      "tidur",
+      "malam"
+    ],
+    "5": [
+      "suara",
+      "windah",
+      "lagu",
+      "stream",
+      "aldo",
+      "undang",
+      "musik",
+      "end stream",
+      "selamat",
+      "terima kasih"
+    ],
+    "6": [
+      "mobil",
+      "anjing",
+      "pesawat",
+      "laut",
+      "sepatu",
+      "senjata",
+      "alien",
+      "ufo",
+      "rumah",
+      "toko"
+    ],
+    "7": [
+      "negara",
+      "uang",
+      "gaji",
+      "perintah",
+      "mbak",
+      "duit",
+      "indonesia",
+      "dollar",
+      "rupiah",
+      "dolar"
+    ],
+    "8": [
+      "indonesia",
+      "bahasa",
+      "bahasa indonesia",
+      "bal",
+      "negara",
+      "speed",
+      "pakai bahasa",
+      "indonesia tau",
+      "indonesia kenal",
+      "tau"
+    ],
+    "9": [
+      "jason",
+      "lucia",
+      "arthur",
+      "lucia jason",
+      "sekarat",
+      "jason lucia",
+      "jason jason",
+      "arthur morgan",
+      "morgan",
+      "workout"
+    ],
+    "10": [
+      "egg",
+      "easter",
+      "easter egg",
+      "atom",
+      "egg easter",
+      "bongkar easter",
+      "konten easter",
+      "bongkar",
+      "ester egg",
+      "ester"
+    ]
+  },
+  "representative_docs": {
+    "0": [
+      "parah betul nyetirnya astagaa",
+      "Keren banget bang brando semangat tamatin nya",
+      "Seru Aja kalo bg ej yg mainin, betah nonton nya",
+      "Lah kok ilangg blm selesai nonton njr",
+      "Bikin alur ceritanya bang syanin hehe"
+    ],
+    "1": [
+      "GTA 6 ni bnyk gile scene lucah hati2 pda yg baru nk main",
+      "Gw belum maen GTA 6 tapi udh seviral ini. Gimana kalo gw udh maen game ini",
+      "ngakak banget cuy di setirin anjg wkwkwk Tapi gokil sih menurut gw ini GTA 6",
+      "apalah daya gw cuman bisa main GTA 5",
+      "bit ngerampok lgi lah di GTA 6 kangen banget"
+    ],
+    "2": [
+      "Cuma sama bang ej aku mau nonton gamer main gta. Nontonnya tetep chill walaupun menegangkan",
+      "Bang ej gameplay ya rapi bener suka deh",
+      "bayangin nanti game gta ini npc nya bener bener hidup pakai ai beh makin ngeri coy",
+      "gk tau ya, gak masuk sih ini game di gw. dr zaman ps2 gk pernah gw maenin",
+      "Game kyk gini enak bgt kalo dimainin bang ej tuuhh.."
+    ],
+    "3": [
+      "Gara² ini ngeri bgt akhirnya gw hrs liat GTA 6 broke the internet gila bgt sampe bbrp perusahaan di luar negeri sampe kasih libur 1 hari buat karyawan itu sgt gila sih, klo sampe lu ga mainin game ini berarti lu real loser bang tapi gw yakin pasti lu mainin juga karena klo ga bakalan nyesel seumur hidup keren bgt graphic na pantesan game paling mahal budget",
+      "gila banget grafisnya, apalagi nanti keluar di pc bener bener bakal keluar potensial maksimal nya ini game, respect rockstar!",
+      "menurutku malah meningkatkan standar game kedepannya dengan adanya gta 6 ini. bagi studio besar ancaman tapi bagi gamer ini standar baru. AYOLAH STUDIO LAIN BUAT GAME BERKUALITAS MASA MAU DI MONOPOLI SM GTA 6 WKWKWK",
+      "Dan skrg yg paling ditunggu para gamer itu adalah rilis ny gta 6 ke pc sekaligus mode online ny, bahkan ada yg nungguin mode online ny untuk main rp atau roleplay karena udh disediain berbagai fitur kecil yg sangat berpengaruh ke mode roleplay ny kyk isi bensin ambil senjata rifle di bagasi atau hal kecil kyk beli alkohol di minimarket dan jalan santai sambil minum alkohol, dan ya gw yakin pas gta 6 online muncul rockstar ama t2 bakal mandi duit bahkan mereka bisa ngebangun 3 gedung burj khalifa sekaligus",
+      "Kalo bunuh industri game kayak nya nggak sih cuman mereka kayak bakal bikin ekspektasi gamer jadi pada tinggi terutama ke game game baru yang bakal rilis di tahun yang akan mendatang apalagi di genre game open world karena pendahulu nya si GTA 6 yang make RAGE ENGINE yang hampir mirip yaitu RDR2 yang keluar di 2018 aja masih jadi bahan perbandingan ke realistis-an game game open world di zaman sekarang jadi ya GTA 6 setting the bar too high"
+    ],
+    "4": [
+      "Bang uplod nya jangan lama lama dong kasian yang wita ini kemalaman",
+      "Nonton terakhir waktu sd Sekarang nonton lg udah sma",
+      "tetap nntn di sini gw ketinggaln 1 episod gpp lah",
+      "intinya lu istirahat dulu bg, besok aja live nya",
+      "bang gw ketinggalan 5 hari tapii tetep nonton konten lu bang,bocil kematian ygy"
+    ],
+    "5": [
+      "Sengaja ga nonton bang windah nunggu bang ej",
+      "Kak miook kenal bang windah ya",
+      "Baru riliss anjiirr udah nemu aja wkkwkww",
+      "Gini aja bang ej temponyo, gw yg nonton jadi kayak berasa ikut maen jg",
+      "Keren bg eje enjon gak kayak bg Winda dikit,, Joss"
+    ],
+    "6": [
+      "terus bisa ewe dmobil ngjak cwe pnggir jln mobil goyang",
+      "Kesel bgt anjir nnton kali ini biar apa coba klonya hilang ya hilang aja bg masih bnyak mobil dewa",
+      "Eh kalian sadar gasih? Tanda skipnya jadi mobil loh",
+      "ada mobil buggati loh bang",
+      "suruh lucia kerja ke taiwan bg jadi tkw"
+    ],
+    "7": [
+      "apa sih kan kita gk pake dolar ini pasti antek antek aseng",
+      "Jujur gw nyesel naruh uang semua di stash",
+      "Lemah amat rupiah kita dawg",
+      "itu dari yg sudah punya uang, belum yg nabung buat beli,.",
+      "gw yg tau gta v rilis hebohnya kaya apa.. sdh gak heran lgi"
+    ],
+    "8": [
+      "Hidupp jok- eh Hidup Indonesiaa",
+      "Hanya orang Indonesia gampang ngasih like",
+      "gue baru tau bali itu Indonesia",
+      "Karena Viewer nya dari Seluruh Dunia, Termaksud Indonesia, jadi Ya wajar aja Ishowspeed Pakai Bahasa Indonesia,",
+      "Nanti detail Indonesia diclam sama malaydesh"
+    ],
+    "9": [
+      "Kasiaann jingg Lucia kocak itu Jason lagi sekarat bodohh",
+      "Gondrong bang biar keliatan sangar si Jason",
+      "Jason terwok loh ya",
+      "Mas Jason hampir ribut dengan mas Gatot uwo",
+      "tp emng Jason bg windah menurut ku yg paling ganteng karna gw liat strimer lain pd gondrong Jason nya"
+    ],
+    "10": [
+      "Coba cari easter egg yg ternyata beneran easter egg",
+      "Temuin misteri bang ama easter egg nya",
+      "bang bahas easterr egg yang npc gta 6 tau klo dia itu di dunia game",
+      "langsung saja ungkap semua easter egg",
+      "Cepet bener dah Easter eggs nya"
+    ]
+  },
+  "likes": [
+    {
+      "cluster": 9,
+      "jumlah_komentar": 89,
+      "pct_komentar": 1.8816067653276956,
+      "total_likes": 2501,
+      "pct_likes": 4.742131209708002,
+      "pct_disukai": 46.06741573033708,
+      "pct_likes_10plus": 15.730337078651685,
+      "median_likes": 0.0,
+      "mean_likes": 28.10112359550562,
+      "rasio_likes_vs_komentar": 2.5202562496538032
+    },
+    {
+      "cluster": 1,
+      "jumlah_komentar": 777,
+      "pct_komentar": 16.42706131078224,
+      "total_likes": 18440,
+      "pct_likes": 34.96397421312097,
+      "pct_disukai": 36.55083655083655,
+      "pct_likes_10plus": 11.068211068211069,
+      "median_likes": 0.0,
+      "mean_likes": 23.732303732303734,
+      "rasio_likes_vs_komentar": 2.128437555058716
+    },
+    {
+      "cluster": 8,
+      "jumlah_komentar": 177,
+      "pct_komentar": 3.7420718816067655,
+      "total_likes": 2380,
+      "pct_likes": 4.512703830109974,
+      "pct_disukai": 27.11864406779661,
+      "pct_likes_10plus": 8.47457627118644,
+      "median_likes": 0.0,
+      "mean_likes": 13.44632768361582,
+      "rasio_likes_vs_komentar": 1.205937238215829
+    },
+    {
+      "cluster": 7,
+      "jumlah_komentar": 296,
+      "pct_komentar": 6.2579281183932345,
+      "total_likes": 3895,
+      "pct_likes": 7.3852863102009865,
+      "pct_disukai": 28.716216216216218,
+      "pct_likes_10plus": 6.418918918918918,
+      "median_likes": 0.0,
+      "mean_likes": 13.158783783783784,
+      "rasio_likes_vs_komentar": 1.1801487921368468
+    },
+    {
+      "cluster": 5,
+      "jumlah_komentar": 430,
+      "pct_komentar": 9.090909090909092,
+      "total_likes": 4579,
+      "pct_likes": 8.682214637846037,
+      "pct_disukai": 38.83720930232558,
+      "pct_likes_10plus": 7.906976744186046,
+      "median_likes": 0.0,
+      "mean_likes": 10.648837209302325,
+      "rasio_likes_vs_komentar": 0.955043610163064
+    },
+    {
+      "cluster": 0,
+      "jumlah_komentar": 870,
+      "pct_komentar": 18.39323467230444,
+      "total_likes": 6867,
+      "pct_likes": 13.020477815699657,
+      "pct_disukai": 36.666666666666664,
+      "pct_likes_10plus": 5.977011494252873,
+      "median_likes": 0.0,
+      "mean_likes": 7.893103448275862,
+      "rasio_likes_vs_komentar": 0.7078949433133261
+    },
+    {
+      "cluster": 2,
+      "jumlah_komentar": 690,
+      "pct_komentar": 14.587737843551796,
+      "total_likes": 5106,
+      "pct_likes": 9.681456200227531,
+      "pct_disukai": 28.405797101449277,
+      "pct_likes_10plus": 5.36231884057971,
+      "median_likes": 0.0,
+      "mean_likes": 7.4,
+      "rasio_likes_vs_komentar": 0.6636708380735685
+    },
+    {
+      "cluster": 4,
+      "jumlah_komentar": 433,
+      "pct_komentar": 9.15433403805497,
+      "total_likes": 3003,
+      "pct_likes": 5.693970420932878,
+      "pct_disukai": 35.33487297921478,
+      "pct_likes_10plus": 6.697459584295612,
+      "median_likes": 0.0,
+      "mean_likes": 6.935334872979214,
+      "rasio_likes_vs_komentar": 0.6219972307393189
+    },
+    {
+      "cluster": 3,
+      "jumlah_komentar": 535,
+      "pct_komentar": 11.310782241014799,
+      "total_likes": 3710,
+      "pct_likes": 7.034508911642018,
+      "pct_disukai": 28.598130841121495,
+      "pct_likes_10plus": 5.420560747663552,
+      "median_likes": 0.0,
+      "mean_likes": 6.934579439252336,
+      "rasio_likes_vs_komentar": 0.621929479477883
+    },
+    {
+      "cluster": 6,
+      "jumlah_komentar": 362,
+      "pct_komentar": 7.653276955602537,
+      "total_likes": 2213,
+      "pct_likes": 4.1960561243837695,
+      "pct_disukai": 33.14917127071823,
+      "pct_likes_10plus": 8.83977900552486,
+      "median_likes": 0.0,
+      "mean_likes": 6.113259668508287,
+      "rasio_likes_vs_komentar": 0.5482692118324649
+    },
+    {
+      "cluster": 10,
+      "jumlah_komentar": 71,
+      "pct_komentar": 1.5010570824524312,
+      "total_likes": 46,
+      "pct_likes": 0.08722032612817596,
+      "pct_disukai": 38.028169014084504,
+      "pct_likes_10plus": 0.0,
+      "median_likes": 0.0,
+      "mean_likes": 0.647887323943662,
+      "rasio_likes_vs_komentar": 0.05810593557553131
+    }
+  ],
+  "lang": "id",
+  "config": "bertopic_k",
+  "k": 11,
+  "evaluation": {
+    "silhouette": 0.05795149877667427,
+    "davies_bouldin": 4.158794798222596,
+    "calinski_harabasz": 84.33871459960938,
+    "coherence_cv": 0.40237840518958906,
+    "topic_diversity": 0.9181818181818182,
+    "n_clusters": 11.0,
+    "outlier_pct": 0.0,
+    "largest_cluster_pct": 18.39323467230444
+  }
+}
